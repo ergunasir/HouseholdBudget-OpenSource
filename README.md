@@ -64,6 +64,10 @@ docker build -t household-budget .
 
 Warnings are treated as errors, and StyleCop.Analyzers is included. Tests cover installment arithmetic/date anchoring, payment balances, SQLite schema creation, and resource-key/placeholder parity. CI runs the Release build and tests and builds the Docker image.
 
+## Pull request checks
+
+Every pull request to `main` must include a closing reference to an existing issue in this repository, such as `Closes #123`. GitHub Actions validates the issue reference, builds and tests the .NET solution, and builds the Docker image before merge. The same CI workflow runs again after changes are pushed to `main`.
+
 ## Privacy and security
 
 - This is an unauthenticated single-household local app. Keep it on a trusted device/network.
