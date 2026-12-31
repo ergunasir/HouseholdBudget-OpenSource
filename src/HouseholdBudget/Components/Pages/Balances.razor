@@ -1,0 +1,140 @@
+@page "/balances"
+@inject FinanceService Finance
+@inject IStringLocalizer<SharedResource> Localizer
+
+<PageTitle>@Localizer["SharedBalances"]</PageTitle>
+<h1>@Localizer["SharedBalances"]</h1>
+@if (household is null)
+{
+    <p class="notice">@Localizer["CreateHouseholdFirst"]</p>
+}
+else if (people.Count < 2)
+{
+    <p class="notice">@Localizer["AddTwoPeopleFirst"] <a href="/people">@Localizer["People"]</a></p>
+}
+else
+{
+    <section class="panel narrow">
+        <h2>@Localizer["RecordSharedBalance"]</h2>
+        <EditForm Model="input" OnValidSubmit="AddBalance">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+            <label>@Localizer["Description"] <InputText @bind-Value="input.Description" required /></label>
+            <label>@Localizer["Owes"] <InputSelect @bind-Value="input.DebtorId">@foreach (var person in people) { <option value="@person.Id">@person.Name</option> }</InputSelect></label>
+            <label>@Localizer["IsOwedBy"] <InputSelect @bind-Value="input.CreditorId">@foreach (var person in people.Where(person => person.Id != input.DebtorId)) { <option value="@person.Id">@person.Name</option> }</InputSelect></label>
+            <label>@Localizer["Amount"] <InputNumber @bind-Value="input.Amount" min="0.01" required /></label>
+            <button type="submit">@Localizer["RecordSharedBalance"]</button>
+        </EditForm>
+    </section>
+    <section class="panel">
+        <h2>@Localizer["BalancesAndPayments"]</h2>
+        @if (balances.Count == 0)
+        {
+            <p class="muted">@Localizer["NoBalances"]</p>
+        }
+        else
+        {
+            <div class="table-wrap"><table>
+                <thead><tr><th>@Localizer["Description"]</th><th>@Localizer["Owes"]</th><th>@Localizer["IsOwedBy"]</th><th>@Localizer["Amount"]</th><th>@Localizer["Remaining"]</th><th>@Localizer["Payments"]</th><th></th></tr></thead>
+                <tbody>@foreach (var item in balances)
+                {
+                    <tr>
+                        <td>@item.Description</td><td>@item.DebtorName</td><td>@item.CreditorName</td>
+                        <td>@FormatMoney(item.Amount)</td><td>@FormatMoney(item.Remaining)</td>
+                        <td>@foreach (var recordedPayment in item.Payments) { <div>@FormatMoney(recordedPayment.Amount) · @recordedPayment.PaymentDate.ToString("d", CultureInfo.CurrentCulture)</div> }</td>
+                        <td>
+                            @if (item.Remaining > 0)
+                            {
+                                var payment = GetPaymentInput(item.Id);
+                                <EditForm Model="payment" OnValidSubmit="() => PayBalance(item.Id, payment.Amount, payment.PaymentDate)">
+                                    <DataAnnotationsValidator />
+                                    <ValidationSummary />
+                                    <label>@Localizer["PaymentAmount"] <InputNumber @bind-Value="payment.Amount" min="0.01" max="@item.Remaining.ToString(CultureInfo.InvariantCulture)" required /></label>
+                                    <label>@Localizer["PaymentDate"] <InputDate @bind-Value="payment.PaymentDate" required /></label>
+                                    <button class="secondary" type="submit">@Localizer["RecordPayment"]</button>
+                                </EditForm>
+                            }
+                        </td>
+                    </tr>
+                }</tbody>
+            </table></div>
+        }
+    </section>
+}
+
+@code {
+    private Household? household;
+    private List<Person> people = [];
+    private List<BalanceRow> balances = [];
+    private Dictionary<int, PaymentInput> paymentInputs = [];
+    private BalanceInput input = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        household = await Finance.GetFirstHouseholdAsync();
+        await Reload();
+    }
+
+    private async Task AddBalance()
+    {
+        await Finance.AddBalanceAsync(household!.Id, input.DebtorId, input.CreditorId, input.Description, input.Amount, household.Currency);
+        input = new();
+        await Reload();
+    }
+
+    private async Task PayBalance(int balanceId, decimal amount, DateOnly paymentDate)
+    {
+        await Finance.PayBalanceAsync(balanceId, amount, paymentDate);
+        paymentInputs.Remove(balanceId);
+        await Reload();
+    }
+
+    private PaymentInput GetPaymentInput(int balanceId)
+    {
+        if (!paymentInputs.TryGetValue(balanceId, out var payment))
+        {
+            payment = new PaymentInput { PaymentDate = DateOnly.FromDateTime(DateTime.Today) };
+            paymentInputs.Add(balanceId, payment);
+        }
+
+        return payment;
+    }
+
+    private async Task Reload()
+    {
+        if (household is not null)
+        {
+            people = await Finance.GetPeopleAsync(household.Id);
+            balances = await Finance.GetBalancesAsync(household.Id);
+            if (people.Count > 0)
+            {
+                input.DebtorId = people[0].Id;
+                input.CreditorId = people.Count > 1 ? people[1].Id : people[0].Id;
+            }
+        }
+    }
+
+    private string FormatMoney(decimal amount) =>
+        string.Format(CultureInfo.CurrentCulture, "{0:N2} {1}", amount, household!.Currency);
+
+    private sealed class BalanceInput
+    {
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.RequiredField))]
+        public string Description { get; set; } = string.Empty;
+
+        public int DebtorId { get; set; }
+        public int CreditorId { get; set; }
+
+        [System.ComponentModel.DataAnnotations.Range(typeof(decimal), "0.01", "999999999", ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.AmountError))]
+        public decimal Amount { get; set; }
+
+    }
+
+    private sealed class PaymentInput
+    {
+        [System.ComponentModel.DataAnnotations.Range(typeof(decimal), "0.01", "999999999", ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.AmountError))]
+        public decimal Amount { get; set; }
+
+        public DateOnly PaymentDate { get; set; }
+    }
+}

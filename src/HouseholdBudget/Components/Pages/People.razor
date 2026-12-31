@@ -1,0 +1,61 @@
+@page "/people"
+@inject FinanceService Finance
+@inject IStringLocalizer<SharedResource> Localizer
+
+<PageTitle>@Localizer["People"]</PageTitle>
+<h1>@Localizer["People"]</h1>
+@if (household is null)
+{
+    <p class="notice">@Localizer["CreateHouseholdFirst"]</p>
+}
+else
+{
+    <section class="panel narrow">
+        <h2>@Localizer["AddPerson"]</h2>
+        <EditForm Model="input" OnValidSubmit="AddPerson">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+            <label>@Localizer["Name"] <InputText @bind-Value="input.Name" required /></label>
+            <button type="submit">@Localizer["AddPerson"]</button>
+        </EditForm>
+    </section>
+    <section class="panel">
+        <h2>@Localizer["HouseholdMembers"]</h2>
+        @if (people.Count == 0)
+        {
+            <p class="muted">@Localizer["NoPeople"]</p>
+        }
+        else
+        {
+            <ul class="clean-list">@foreach (var person in people) { <li>@person.Name</li> }</ul>
+        }
+    </section>
+}
+
+@code {
+    private Household? household;
+    private List<Person> people = [];
+    private PersonInput input = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        household = await Finance.GetFirstHouseholdAsync();
+        if (household is not null)
+        {
+            people = await Finance.GetPeopleAsync(household.Id);
+        }
+    }
+
+    private async Task AddPerson()
+    {
+        await Finance.AddPersonAsync(household!.Id, input.Name);
+        input = new();
+        people = await Finance.GetPeopleAsync(household.Id);
+    }
+
+    private sealed class PersonInput
+    {
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.RequiredField))]
+        public string Name { get; set; } = string.Empty;
+    }
+}

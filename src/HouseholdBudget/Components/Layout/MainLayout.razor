@@ -1,0 +1,32 @@
+@inherits LayoutComponentBase
+@inject IStringLocalizer<SharedResource> Localizer
+
+<div class="shell">
+    <header class="topbar">
+        <a class="brand" href="/">@Localizer["AppName"]</a>
+        <nav>
+            <NavLink href="/" Match="NavLinkMatch.All">@Localizer["Dashboard"]</NavLink>
+            <NavLink href="/people">@Localizer["People"]</NavLink>
+            <NavLink href="/installments">@Localizer["Installments"]</NavLink>
+            <NavLink href="/cards">@Localizer["CreditCards"]</NavLink>
+            <NavLink href="/balances">@Localizer["SharedBalances"]</NavLink>
+        </nav>
+        <form action="/culture" method="post" class="language-form">
+            <input type="hidden" name="returnUrl" value="@Navigation.Uri.Replace(Navigation.BaseUri, "/")" />
+            <label for="culture">@Localizer["Language"]</label>
+            <select id="culture" name="culture" onchange="this.form.submit()">
+                <option value="en" selected="@(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "en")">@Localizer["English"]</option>
+                <option value="tr" selected="@(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "tr")">@Localizer["Turkish"]</option>
+            </select>
+        </form>
+    </header>
+    <main>
+        @Body
+    </main>
+    <footer>@Localizer["LocalDataNotice"]</footer>
+</div>
+
+@code {
+    [Inject]
+    private NavigationManager Navigation { get; set; } = default!;
+}

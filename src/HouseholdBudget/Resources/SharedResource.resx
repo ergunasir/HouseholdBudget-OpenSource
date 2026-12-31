@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AddBalanceFirst" xml:space="preserve"><value>Add another person before recording a shared balance.</value></data>
+  <data name="AddCardFirst" xml:space="preserve"><value>Add a card before recording its statement.</value></data>
+  <data name="AddCreditCard" xml:space="preserve"><value>Add credit card</value></data>
+  <data name="AddPerson" xml:space="preserve"><value>Add person</value></data>
+  <data name="AddTwoPeopleFirst" xml:space="preserve"><value>Add at least two household members to track a balance.</value></data>
+  <data name="AmountError" xml:space="preserve"><value>Enter an amount greater than zero.</value></data>
+  <data name="Amount" xml:space="preserve"><value>Amount</value></data>
+  <data name="AppName" xml:space="preserve"><value>Household Budget</value></data>
+  <data name="BalancesAndPayments" xml:space="preserve"><value>Balances and payments</value></data>
+  <data name="CardName" xml:space="preserve"><value>Card name</value></data>
+  <data name="ClosingDate" xml:space="preserve"><value>Closing date</value></data>
+  <data name="CreateHousehold" xml:space="preserve"><value>Create household</value></data>
+  <data name="CreateHouseholdFirst" xml:space="preserve"><value>Create a household on the dashboard to begin.</value></data>
+  <data name="CreateInstallmentPlan" xml:space="preserve"><value>Create installment plan</value></data>
+  <data name="CreditCard" xml:space="preserve"><value>Credit card</value></data>
+  <data name="CreditCards" xml:space="preserve"><value>Credit cards</value></data>
+  <data name="CurrencyCode" xml:space="preserve"><value>Currency code</value></data>
+  <data name="CurrencyCodeError" xml:space="preserve"><value>Enter a three-letter currency code.</value></data>
+  <data name="Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Description" xml:space="preserve"><value>Description</value></data>
+  <data name="DueDate" xml:space="preserve"><value>Due date</value></data>
+  <data name="EmptyDatabase" xml:space="preserve"><value>Your local database is empty. Create a household to get started.</value></data>
+  <data name="English" xml:space="preserve"><value>English</value></data>
+  <data name="FirstDueDate" xml:space="preserve"><value>First due date</value></data>
+  <data name="HouseholdMembers" xml:space="preserve"><value>Household members</value></data>
+  <data name="HouseholdName" xml:space="preserve"><value>Household name</value></data>
+  <data name="InstallmentCount" xml:space="preserve"><value>Number of installments</value></data>
+  <data name="InstallmentCountError" xml:space="preserve"><value>Choose between 1 and 600 installments.</value></data>
+  <data name="Installments" xml:space="preserve"><value>Installments</value></data>
+  <data name="IsOwedBy" xml:space="preserve"><value>Is owed by</value></data>
+  <data name="Language" xml:space="preserve"><value>Language</value></data>
+  <data name="LocalDataNotice" xml:space="preserve"><value>Data is stored locally on this device. Back up the database file regularly.</value></data>
+  <data name="MarkPaid" xml:space="preserve"><value>Mark paid</value></data>
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
+  <data name="NoBalances" xml:space="preserve"><value>No shared balances recorded.</value></data>
+  <data name="NoInstallments" xml:space="preserve"><value>No installment plans recorded.</value></data>
+  <data name="NoPeople" xml:space="preserve"><value>No household members yet.</value></data>
+  <data name="NoStatements" xml:space="preserve"><value>No card statements recorded.</value></data>
+  <data name="NoUpcomingItems" xml:space="preserve"><value>Nothing to show yet.</value></data>
+  <data name="OpenCardStatements" xml:space="preserve"><value>Unpaid card statements</value></data>
+  <data name="OpenSharedBalances" xml:space="preserve"><value>Unpaid shared balances</value></data>
+  <data name="Owes" xml:space="preserve"><value>Owes</value></data>
+  <data name="PageNotFound" xml:space="preserve"><value>Page not found</value></data>
+  <data name="Paid" xml:space="preserve"><value>Paid</value></data>
+  <data name="PayRemaining" xml:space="preserve"><value>Pay remaining</value></data>
+  <data name="PaymentSchedule" xml:space="preserve"><value>Payment schedule</value></data>
+  <data name="PaymentAmount" xml:space="preserve"><value>Payment amount</value></data>
+  <data name="PaymentDate" xml:space="preserve"><value>Payment date</value></data>
+  <data name="Payments" xml:space="preserve"><value>Payments</value></data>
+  <data name="People" xml:space="preserve"><value>People</value></data>
+  <data name="Plan" xml:space="preserve"><value>Plan</value></data>
+  <data name="PlanName" xml:space="preserve"><value>Plan name</value></data>
+  <data name="RecordSharedBalance" xml:space="preserve"><value>Record shared balance</value></data>
+  <data name="RecordPayment" xml:space="preserve"><value>Record payment</value></data>
+  <data name="RecordStatement" xml:space="preserve"><value>Record a statement</value></data>
+  <data name="Remaining" xml:space="preserve"><value>Remaining</value></data>
+  <data name="RequiredField" xml:space="preserve"><value>This field is required.</value></data>
+  <data name="SaveStatement" xml:space="preserve"><value>Save statement</value></data>
+  <data name="SettleRemaining" xml:space="preserve"><value>Settle remaining</value></data>
+  <data name="SharedBalances" xml:space="preserve"><value>Shared balances</value></data>
+  <data name="ShowingItems" xml:space="preserve"><value>Showing {0} items</value></data>
+  <data name="StatementAmount" xml:space="preserve"><value>Statement amount</value></data>
+  <data name="StatementMonth" xml:space="preserve"><value>Statement month</value></data>
+  <data name="StatementsAndPayments" xml:space="preserve"><value>Statements and payments</value></data>
+  <data name="Status" xml:space="preserve"><value>Status</value></data>
+  <data name="TotalAmount" xml:space="preserve"><value>Total amount</value></data>
+  <data name="Turkish" xml:space="preserve"><value>Turkish</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>An unexpected error occurred. Please try again.</value></data>
+  <data name="Unpaid" xml:space="preserve"><value>Unpaid</value></data>
+  <data name="UpcomingInstallments" xml:space="preserve"><value>Upcoming installments</value></data>
+</root>

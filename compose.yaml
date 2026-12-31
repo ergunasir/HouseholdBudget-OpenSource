@@ -1,0 +1,15 @@
+services:
+  household-budget:
+    build:
+      context: .
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__Household: "Data Source=/data/householdbudget.db"
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - household-data:/data
+
+volumes:
+  household-data:
