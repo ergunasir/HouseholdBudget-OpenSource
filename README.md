@@ -66,7 +66,7 @@ Warnings are treated as errors, and StyleCop.Analyzers is included. Tests cover 
 
 ## Pull request checks
 
-Every pull request to `main` must include a closing reference to an existing issue in this repository, such as `Closes #123`. GitHub Actions validates the issue reference, builds and tests the .NET solution, and builds the Docker image before merge. The same CI workflow runs again after changes are pushed to `main`.
+New feature branches should use `<issue-number>_<short-description>` in lowercase kebab-case, for example `123_add-card-payments`. The branch number must match an existing issue linked in the pull request with a closing reference such as `Closes #123`. GitHub Actions blocks merging when the branch name, issue link, .NET Release build/tests, or Docker image build is invalid. The pre-existing branch carrying this policy change is grandfathered; all new branches are checked. In this repository GitHub does not reject creation of a nonconforming local or remote branch; the required pull request check enforces the convention before merge. CI runs again after changes are pushed to `main`.
 
 ## Privacy and security
 
