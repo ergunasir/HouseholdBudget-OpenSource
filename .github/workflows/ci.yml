@@ -43,11 +43,24 @@ jobs:
         with:
           script: |
             const body = context.payload.pull_request?.body ?? "";
+            const headBranch = context.payload.pull_request?.head?.ref ?? "";
+            const branchMatch = headBranch.match(/^([1-9][0-9]*)_[a-z0-9]+(-[a-z0-9]+)*$/);
+            const legacyBranches = new Set(["ergunasir-household-budget-initial-app"]);
             const references = [...body.matchAll(/\b(?:close[sd]?|fix(?:es|ed)?|resolv(?:e|es|ed)?)\s+#(\d+)\b/gi)];
             const issueNumbers = [...new Set(references.map((match) => Number(match[1])))];
 
+            if (!branchMatch && !legacyBranches.has(headBranch)) {
+              core.setFailed("Name new branches `<issue-number>_<short-description>` using lowercase kebab-case, for example `123_add-card-payments`.");
+              return;
+            }
+
             if (issueNumbers.length === 0) {
               core.setFailed("Add a closing reference to an existing issue, for example `Closes #123`.");
+              return;
+            }
+
+            if (branchMatch && !issueNumbers.includes(Number(branchMatch[1]))) {
+              core.setFailed(`Branch issue number #${branchMatch[1]} must match an issue linked in the pull request description.`);
               return;
             }
 
