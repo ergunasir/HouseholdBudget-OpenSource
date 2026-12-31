@@ -1,0 +1,97 @@
+@page "/installments"
+@inject FinanceService Finance
+@inject IStringLocalizer<SharedResource> Localizer
+
+<PageTitle>@Localizer["Installments"]</PageTitle>
+<h1>@Localizer["Installments"]</h1>
+@if (household is null)
+{
+    <p class="notice">@Localizer["CreateHouseholdFirst"]</p>
+}
+else
+{
+    <section class="panel narrow">
+        <h2>@Localizer["CreateInstallmentPlan"]</h2>
+        <EditForm Model="input" OnValidSubmit="CreatePlan">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+            <label>@Localizer["PlanName"] <InputText @bind-Value="input.Name" required /></label>
+            <label>@Localizer["TotalAmount"] <InputNumber @bind-Value="input.TotalAmount" min="0.01" required /></label>
+            <label>@Localizer["InstallmentCount"] <InputNumber @bind-Value="input.Count" min="1" max="600" required /></label>
+            <label>@Localizer["FirstDueDate"] <InputDate @bind-Value="input.FirstDueDate" required /></label>
+            <button type="submit">@Localizer["CreateInstallmentPlan"]</button>
+        </EditForm>
+    </section>
+    <section class="panel">
+        <h2>@Localizer["PaymentSchedule"]</h2>
+        @if (installments.Count == 0)
+        {
+            <p class="muted">@Localizer["NoInstallments"]</p>
+        }
+        else
+        {
+            <div class="table-wrap"><table>
+                <thead><tr><th>@Localizer["Plan"]</th><th>@Localizer["DueDate"]</th><th>@Localizer["Amount"]</th><th>@Localizer["Status"]</th><th></th></tr></thead>
+                <tbody>@foreach (var item in installments)
+                {
+                    <tr>
+                        <td>@item.PlanName</td><td>@item.DueDate.ToString("d", CultureInfo.CurrentCulture)</td><td>@FormatMoney(item.Amount)</td>
+                        <td>@Localizer[item.IsPaid ? "Paid" : "Unpaid"]</td>
+                        <td>@if (!item.IsPaid) { <button class="secondary" @onclick="() => MarkPaid(item.Id)">@Localizer["MarkPaid"]</button> }</td>
+                    </tr>
+                }</tbody>
+            </table></div>
+        }
+    </section>
+}
+
+@code {
+    private Household? household;
+    private List<InstallmentRow> installments = [];
+    private PlanInput input = new() { FirstDueDate = DateOnly.FromDateTime(DateTime.Today) };
+
+    protected override async Task OnInitializedAsync()
+    {
+        household = await Finance.GetFirstHouseholdAsync();
+        await Reload();
+    }
+
+    private async Task CreatePlan()
+    {
+        await Finance.CreateInstallmentPlanAsync(household!.Id, input.Name, input.TotalAmount, input.Count, input.FirstDueDate, household.Currency);
+        input = new() { FirstDueDate = DateOnly.FromDateTime(DateTime.Today) };
+        await Reload();
+    }
+
+    private async Task MarkPaid(int installmentId)
+    {
+        await Finance.MarkInstallmentPaidAsync(installmentId);
+        await Reload();
+    }
+
+    private async Task Reload()
+    {
+        if (household is not null)
+        {
+            installments = await Finance.GetInstallmentsAsync(household.Id);
+        }
+    }
+
+    private string FormatMoney(decimal amount) =>
+        string.Format(CultureInfo.CurrentCulture, "{0:N2} {1}", amount, household!.Currency);
+
+    private sealed class PlanInput
+    {
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.RequiredField))]
+        public string Name { get; set; } = string.Empty;
+
+        [System.ComponentModel.DataAnnotations.Range(typeof(decimal), "0.01", "999999999", ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.AmountError))]
+        public decimal TotalAmount { get; set; }
+
+        [System.ComponentModel.DataAnnotations.Range(1, 600, ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.InstallmentCountError))]
+        public int Count { get; set; } = 1;
+
+        public DateOnly FirstDueDate { get; set; }
+
+    }
+}

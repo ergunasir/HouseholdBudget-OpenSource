@@ -1,0 +1,85 @@
+@page "/"
+@inject FinanceService Finance
+@inject IStringLocalizer<SharedResource> Localizer
+
+<PageTitle>@Localizer["Dashboard"]</PageTitle>
+<h1>@Localizer["Dashboard"]</h1>
+
+@if (household is null)
+{
+    <section class="panel narrow">
+        <h2>@Localizer["CreateHousehold"]</h2>
+        <p>@Localizer["EmptyDatabase"]</p>
+        <EditForm Model="householdInput" OnValidSubmit="CreateHousehold">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+            <label>@Localizer["HouseholdName"] <InputText @bind-Value="householdInput.Name" required /></label>
+            <label>@Localizer["CurrencyCode"] <InputText @bind-Value="householdInput.Currency" maxlength="3" minlength="3" required /></label>
+            <button type="submit">@Localizer["CreateHousehold"]</button>
+        </EditForm>
+    </section>
+}
+else
+{
+    <p class="muted">@household.Name · @household.Currency</p>
+    <section class="summary-grid">
+        <article class="panel"><span>@Localizer["People"]</span><strong>@dashboard.PeopleCount</strong></article>
+        <article class="panel"><span>@Localizer["UpcomingInstallments"]</span>        <strong>@FormatMoney(dashboard.UpcomingInstallments)</strong></article>
+        <article class="panel"><span>@Localizer["OpenCardStatements"]</span><strong>@FormatMoney(dashboard.OpenCardStatements)</strong></article>
+        <article class="panel"><span>@Localizer["OpenSharedBalances"]</span><strong>@FormatMoney(dashboard.OpenSharedBalances)</strong></article>
+    </section>
+    <section class="panel">
+        <h2>@Localizer["UpcomingInstallments"]</h2>
+        <p class="muted">@Localizer["ShowingItems", dashboard.NextInstallments.Count]</p>
+        @if (dashboard.NextInstallments.Count == 0)
+        {
+            <p class="muted">@Localizer["NoUpcomingItems"]</p>
+        }
+        else
+        {
+            <div class="table-wrap"><table>
+                <thead><tr><th>@Localizer["Plan"]</th><th>@Localizer["DueDate"]</th><th>@Localizer["Amount"]</th><th>@Localizer["Status"]</th></tr></thead>
+                <tbody>
+                    @foreach (var item in dashboard.NextInstallments)
+                    {
+                        <tr><td>@item.PlanName</td><td>@item.DueDate.ToString("d", CultureInfo.CurrentCulture)</td><td>@FormatMoney(item.Amount)</td><td>@Localizer[item.IsPaid ? "Paid" : "Unpaid"]</td></tr>
+                    }
+                </tbody>
+            </table></div>
+        }
+    </section>
+}
+
+@code {
+    private Household? household;
+    private HouseholdInput householdInput = new();
+    private FinanceDashboard dashboard = FinanceDashboard.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        household = await Finance.GetFirstHouseholdAsync();
+        if (household is not null)
+        {
+            dashboard = await Finance.GetDashboardAsync(household.Id);
+        }
+    }
+
+    private async Task CreateHousehold()
+    {
+        household = await Finance.CreateHouseholdAsync(householdInput.Name, householdInput.Currency);
+        dashboard = await Finance.GetDashboardAsync(household.Id);
+    }
+
+    private string FormatMoney(decimal amount) =>
+        string.Format(CultureInfo.CurrentCulture, "{0:N2} {1}", amount, household!.Currency);
+
+    private sealed class HouseholdInput
+    {
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.RequiredField))]
+        public string Name { get; set; } = string.Empty;
+
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.RequiredField))]
+        [System.ComponentModel.DataAnnotations.RegularExpression("^[A-Za-z]{3}$", ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.CurrencyCodeError))]
+        public string Currency { get; set; } = string.Empty;
+    }
+}

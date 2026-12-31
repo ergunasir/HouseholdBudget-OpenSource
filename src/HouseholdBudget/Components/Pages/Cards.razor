@@ -1,0 +1,169 @@
+@page "/cards"
+@inject FinanceService Finance
+@inject IStringLocalizer<SharedResource> Localizer
+
+<PageTitle>@Localizer["CreditCards"]</PageTitle>
+<h1>@Localizer["CreditCards"]</h1>
+@if (household is null)
+{
+    <p class="notice">@Localizer["CreateHouseholdFirst"]</p>
+}
+else
+{
+    <section class="panel narrow">
+        <h2>@Localizer["AddCreditCard"]</h2>
+        <EditForm Model="cardInput" OnValidSubmit="AddCard">
+            <DataAnnotationsValidator />
+            <ValidationSummary />
+            <label>@Localizer["CardName"] <InputText @bind-Value="cardInput.Name" required /></label>
+            <button type="submit">@Localizer["AddCreditCard"]</button>
+        </EditForm>
+    </section>
+    <section class="panel">
+        <h2>@Localizer["RecordStatement"]</h2>
+        @if (cards.Count == 0)
+        {
+            <p class="muted">@Localizer["AddCardFirst"]</p>
+        }
+        else
+        {
+            <EditForm Model="statementInput" OnValidSubmit="AddStatement">
+                <DataAnnotationsValidator />
+                <ValidationSummary />
+                <label>@Localizer["CreditCard"] <InputSelect @bind-Value="statementInput.CardId">@foreach (var card in cards) { <option value="@card.Id">@card.Name</option> }</InputSelect></label>
+                <label>@Localizer["StatementMonth"] <InputText type="month" @bind-Value="statementInput.Month" required /></label>
+                <label>@Localizer["ClosingDate"] <InputDate @bind-Value="statementInput.ClosingDate" required /></label>
+                <label>@Localizer["DueDate"] <InputDate @bind-Value="statementInput.DueDate" required /></label>
+                <label>@Localizer["StatementAmount"] <InputNumber @bind-Value="statementInput.Amount" min="0.01" required /></label>
+                <button type="submit">@Localizer["SaveStatement"]</button>
+            </EditForm>
+        }
+    </section>
+    <section class="panel">
+        <h2>@Localizer["StatementsAndPayments"]</h2>
+        @if (statements.Count == 0)
+        {
+            <p class="muted">@Localizer["NoStatements"]</p>
+        }
+        else
+        {
+            <div class="table-wrap"><table>
+                <thead><tr><th>@Localizer["CreditCard"]</th><th>@Localizer["StatementMonth"]</th><th>@Localizer["DueDate"]</th><th>@Localizer["Amount"]</th><th>@Localizer["Remaining"]</th><th>@Localizer["Payments"]</th><th></th></tr></thead>
+                <tbody>@foreach (var item in statements)
+                {
+                    <tr>
+                        <td>@item.CardName</td><td>@FormatMonth(item.Month)</td><td>@item.DueDate.ToString("d", CultureInfo.CurrentCulture)</td>
+                        <td>@FormatMoney(item.Amount)</td><td>@FormatMoney(item.Remaining)</td>
+                        <td>@foreach (var recordedPayment in item.Payments) { <div>@FormatMoney(recordedPayment.Amount) · @recordedPayment.PaymentDate.ToString("d", CultureInfo.CurrentCulture)</div> }</td>
+                        <td>
+                            @if (item.Remaining > 0)
+                            {
+                                var payment = GetPaymentInput(item.Id);
+                                <EditForm Model="payment" OnValidSubmit="() => PayStatement(item.Id, payment.Amount, payment.PaymentDate)">
+                                    <DataAnnotationsValidator />
+                                    <ValidationSummary />
+                                    <label>@Localizer["PaymentAmount"] <InputNumber @bind-Value="payment.Amount" min="0.01" max="@item.Remaining.ToString(CultureInfo.InvariantCulture)" required /></label>
+                                    <label>@Localizer["PaymentDate"] <InputDate @bind-Value="payment.PaymentDate" required /></label>
+                                    <button class="secondary" type="submit">@Localizer["RecordPayment"]</button>
+                                </EditForm>
+                            }
+                        </td>
+                    </tr>
+                }</tbody>
+            </table></div>
+        }
+    </section>
+}
+
+@code {
+    private Household? household;
+    private List<CardRow> cards = [];
+    private List<StatementRow> statements = [];
+    private Dictionary<int, PaymentInput> paymentInputs = [];
+    private CardInput cardInput = new();
+    private StatementInput statementInput = new() { Month = DateTime.Today.ToString("yyyy-MM"), ClosingDate = DateOnly.FromDateTime(DateTime.Today), DueDate = DateOnly.FromDateTime(DateTime.Today.AddDays(20)) };
+
+    protected override async Task OnInitializedAsync()
+    {
+        household = await Finance.GetFirstHouseholdAsync();
+        await Reload();
+    }
+
+    private async Task AddCard()
+    {
+        await Finance.AddCardAsync(household!.Id, cardInput.Name, household.Currency);
+        cardInput = new();
+        await Reload();
+    }
+
+    private async Task AddStatement()
+    {
+        await Finance.AddStatementAsync(statementInput.CardId, statementInput.Month, statementInput.ClosingDate, statementInput.DueDate, statementInput.Amount);
+        await Reload();
+    }
+
+    private async Task PayStatement(int statementId, decimal amount, DateOnly paymentDate)
+    {
+        await Finance.PayStatementAsync(statementId, amount, paymentDate);
+        paymentInputs.Remove(statementId);
+        await Reload();
+    }
+
+    private PaymentInput GetPaymentInput(int statementId)
+    {
+        if (!paymentInputs.TryGetValue(statementId, out var payment))
+        {
+            payment = new PaymentInput { PaymentDate = DateOnly.FromDateTime(DateTime.Today) };
+            paymentInputs.Add(statementId, payment);
+        }
+
+        return payment;
+    }
+
+    private async Task Reload()
+    {
+        if (household is not null)
+        {
+            cards = await Finance.GetCardsAsync(household.Id);
+            statements = await Finance.GetStatementsAsync(household.Id);
+            if (statementInput.CardId == 0 && cards.Count > 0)
+            {
+                statementInput.CardId = cards[0].Id;
+            }
+        }
+    }
+
+    private string FormatMoney(decimal amount) =>
+        string.Format(CultureInfo.CurrentCulture, "{0:N2} {1}", amount, household!.Currency);
+
+    private static string FormatMonth(string month) =>
+        DateTime.TryParseExact(month, "yyyy-MM", CultureInfo.InvariantCulture, DateTimeStyles.None, out var value)
+            ? value.ToString("Y", CultureInfo.CurrentCulture)
+            : month;
+
+    private sealed class CardInput
+    {
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.RequiredField))]
+        public string Name { get; set; } = string.Empty;
+
+    }
+
+    private sealed class StatementInput
+    {
+        public int CardId { get; set; }
+        public string Month { get; set; } = string.Empty;
+        public DateOnly ClosingDate { get; set; }
+        public DateOnly DueDate { get; set; }
+
+        [System.ComponentModel.DataAnnotations.Range(typeof(decimal), "0.01", "999999999", ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.AmountError))]
+        public decimal Amount { get; set; }
+    }
+
+    private sealed class PaymentInput
+    {
+        [System.ComponentModel.DataAnnotations.Range(typeof(decimal), "0.01", "999999999", ErrorMessageResourceType = typeof(SharedResource), ErrorMessageResourceName = nameof(SharedResource.AmountError))]
+        public decimal Amount { get; set; }
+
+        public DateOnly PaymentDate { get; set; }
+    }
+}

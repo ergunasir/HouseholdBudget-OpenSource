@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+src/HouseholdBudget/App_Data/
+*.user
+*.suo
+*.db
+*.db-shm
+*.db-wal
+.env

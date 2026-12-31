@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AddBalanceFirst" xml:space="preserve"><value>Ortak bakiye kaydetmeden önce başka bir kişi ekleyin.</value></data>
+  <data name="AddCardFirst" xml:space="preserve"><value>Ekstre kaydetmeden önce bir kart ekleyin.</value></data>
+  <data name="AddCreditCard" xml:space="preserve"><value>Kredi kartı ekle</value></data>
+  <data name="AddPerson" xml:space="preserve"><value>Kişi ekle</value></data>
+  <data name="AddTwoPeopleFirst" xml:space="preserve"><value>Bakiye takibi için en az iki hane üyesi ekleyin.</value></data>
+  <data name="AmountError" xml:space="preserve"><value>Sıfırdan büyük bir tutar girin.</value></data>
+  <data name="Amount" xml:space="preserve"><value>Tutar</value></data>
+  <data name="AppName" xml:space="preserve"><value>Hane Bütçesi</value></data>
+  <data name="BalancesAndPayments" xml:space="preserve"><value>Bakiyeler ve ödemeler</value></data>
+  <data name="CardName" xml:space="preserve"><value>Kart adı</value></data>
+  <data name="ClosingDate" xml:space="preserve"><value>Hesap kesim tarihi</value></data>
+  <data name="CreateHousehold" xml:space="preserve"><value>Hane oluştur</value></data>
+  <data name="CreateHouseholdFirst" xml:space="preserve"><value>Başlamak için ana sayfada bir hane oluşturun.</value></data>
+  <data name="CreateInstallmentPlan" xml:space="preserve"><value>Taksit planı oluştur</value></data>
+  <data name="CreditCard" xml:space="preserve"><value>Kredi kartı</value></data>
+  <data name="CreditCards" xml:space="preserve"><value>Kredi kartları</value></data>
+  <data name="CurrencyCode" xml:space="preserve"><value>Para birimi kodu</value></data>
+  <data name="CurrencyCodeError" xml:space="preserve"><value>Üç harfli bir para birimi kodu girin.</value></data>
+  <data name="Dashboard" xml:space="preserve"><value>Genel bakış</value></data>
+  <data name="Description" xml:space="preserve"><value>Açıklama</value></data>
+  <data name="DueDate" xml:space="preserve"><value>Son ödeme tarihi</value></data>
+  <data name="EmptyDatabase" xml:space="preserve"><value>Yerel veritabanınız boş. Başlamak için bir hane oluşturun.</value></data>
+  <data name="English" xml:space="preserve"><value>İngilizce</value></data>
+  <data name="FirstDueDate" xml:space="preserve"><value>İlk ödeme tarihi</value></data>
+  <data name="HouseholdMembers" xml:space="preserve"><value>Hane üyeleri</value></data>
+  <data name="HouseholdName" xml:space="preserve"><value>Hane adı</value></data>
+  <data name="InstallmentCount" xml:space="preserve"><value>Taksit sayısı</value></data>
+  <data name="InstallmentCountError" xml:space="preserve"><value>1 ile 600 arasında bir taksit sayısı seçin.</value></data>
+  <data name="Installments" xml:space="preserve"><value>Taksitler</value></data>
+  <data name="IsOwedBy" xml:space="preserve"><value>Alacaklı</value></data>
+  <data name="Language" xml:space="preserve"><value>Dil</value></data>
+  <data name="LocalDataNotice" xml:space="preserve"><value>Veriler bu cihazda yerel olarak saklanır. Veritabanı dosyasını düzenli olarak yedekleyin.</value></data>
+  <data name="MarkPaid" xml:space="preserve"><value>Ödendi işaretle</value></data>
+  <data name="Name" xml:space="preserve"><value>Ad</value></data>
+  <data name="NoBalances" xml:space="preserve"><value>Henüz ortak bakiye kaydedilmedi.</value></data>
+  <data name="NoInstallments" xml:space="preserve"><value>Henüz taksit planı kaydedilmedi.</value></data>
+  <data name="NoPeople" xml:space="preserve"><value>Henüz hane üyesi yok.</value></data>
+  <data name="NoStatements" xml:space="preserve"><value>Henüz kart ekstresi kaydedilmedi.</value></data>
+  <data name="NoUpcomingItems" xml:space="preserve"><value>Henüz gösterilecek bir şey yok.</value></data>
+  <data name="OpenCardStatements" xml:space="preserve"><value>Ödenmemiş kart ekstreleri</value></data>
+  <data name="OpenSharedBalances" xml:space="preserve"><value>Ödenmemiş ortak bakiyeler</value></data>
+  <data name="Owes" xml:space="preserve"><value>Borçlu</value></data>
+  <data name="PageNotFound" xml:space="preserve"><value>Sayfa bulunamadı</value></data>
+  <data name="Paid" xml:space="preserve"><value>Ödendi</value></data>
+  <data name="PayRemaining" xml:space="preserve"><value>Kalanı öde</value></data>
+  <data name="PaymentSchedule" xml:space="preserve"><value>Ödeme takvimi</value></data>
+  <data name="PaymentAmount" xml:space="preserve"><value>Ödeme tutarı</value></data>
+  <data name="PaymentDate" xml:space="preserve"><value>Ödeme tarihi</value></data>
+  <data name="Payments" xml:space="preserve"><value>Ödemeler</value></data>
+  <data name="People" xml:space="preserve"><value>Kişiler</value></data>
+  <data name="Plan" xml:space="preserve"><value>Plan</value></data>
+  <data name="PlanName" xml:space="preserve"><value>Plan adı</value></data>
+  <data name="RecordSharedBalance" xml:space="preserve"><value>Ortak bakiye kaydet</value></data>
+  <data name="RecordPayment" xml:space="preserve"><value>Ödemeyi kaydet</value></data>
+  <data name="RecordStatement" xml:space="preserve"><value>Ekstre kaydet</value></data>
+  <data name="Remaining" xml:space="preserve"><value>Kalan</value></data>
+  <data name="RequiredField" xml:space="preserve"><value>Bu alan zorunludur.</value></data>
+  <data name="SaveStatement" xml:space="preserve"><value>Ekstreyi kaydet</value></data>
+  <data name="SettleRemaining" xml:space="preserve"><value>Kalanı kapat</value></data>
+  <data name="SharedBalances" xml:space="preserve"><value>Ortak bakiyeler</value></data>
+  <data name="ShowingItems" xml:space="preserve"><value>{0} kayıt gösteriliyor</value></data>
+  <data name="StatementAmount" xml:space="preserve"><value>Ekstre tutarı</value></data>
+  <data name="StatementMonth" xml:space="preserve"><value>Ekstre ayı</value></data>
+  <data name="StatementsAndPayments" xml:space="preserve"><value>Ekstreler ve ödemeler</value></data>
+  <data name="Status" xml:space="preserve"><value>Durum</value></data>
+  <data name="TotalAmount" xml:space="preserve"><value>Toplam tutar</value></data>
+  <data name="Turkish" xml:space="preserve"><value>Türkçe</value></data>
+  <data name="UnexpectedError" xml:space="preserve"><value>Beklenmeyen bir hata oluştu. Lütfen yeniden deneyin.</value></data>
+  <data name="Unpaid" xml:space="preserve"><value>Ödenmedi</value></data>
+  <data name="UpcomingInstallments" xml:space="preserve"><value>Yaklaşan taksitler</value></data>
+</root>

@@ -1,0 +1,24 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HouseholdBudget", "src\HouseholdBudget\HouseholdBudget.csproj", "{7CC00A51-3ED2-4A8B-BFC7-D1F5EFA72CB6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HouseholdBudget.Tests", "tests\HouseholdBudget.Tests\HouseholdBudget.Tests.csproj", "{02DB054E-4EA0-4A6F-BA41-F3EC032851D2}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{7CC00A51-3ED2-4A8B-BFC7-D1F5EFA72CB6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{7CC00A51-3ED2-4A8B-BFC7-D1F5EFA72CB6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{7CC00A51-3ED2-4A8B-BFC7-D1F5EFA72CB6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{7CC00A51-3ED2-4A8B-BFC7-D1F5EFA72CB6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{02DB054E-4EA0-4A6F-BA41-F3EC032851D2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{02DB054E-4EA0-4A6F-BA41-F3EC032851D2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{02DB054E-4EA0-4A6F-BA41-F3EC032851D2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{02DB054E-4EA0-4A6F-BA41-F3EC032851D2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
